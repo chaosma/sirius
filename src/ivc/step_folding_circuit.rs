@@ -99,6 +99,10 @@ where
 
     // TODO docs
     pub cross_term_commits: Vec<C>,
+
+    // accumulated public inputs of step circuit
+    // new_acc_pi = H(old_acc_pi, H(pi))
+    pub acc_pi: C::Base,
 }
 
 impl<'link, const ARITY: usize, C, RO> StepInputs<'link, ARITY, C, RO>
@@ -228,6 +232,7 @@ where
                     self.input.u.challenges.len(),
                     self.input.u.W_commitments.len(),
                 ),
+                acc_pi: C::Base::ZERO,
             },
         }
     }

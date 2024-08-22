@@ -74,6 +74,13 @@ pub trait StepCircuit<const ARITY: usize, F: PrimeField> {
         z_i: &[AssignedCell<F, F>; ARITY],
     ) -> Result<[AssignedCell<F, F>; ARITY], SynthesisError>;
 
+    /// public_inputs: Vec<Vec<F>>
+    /// return the poseidon hash of concat of public inputs
+    /// when there is no public inputs, return 0
+    fn public_inputs(&self) -> F {
+        F::ZERO
+    }
+
     /// Off-circuit version of [`StepCircuit::synthesize_step`]
     ///
     /// As part of the IVC calculation, we need to know what the output of the step circuit will be
